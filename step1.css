@@ -173,9 +173,8 @@
 
 /* Dropzone */
 .upload-dropzone {
-  width: 100%;
-  max-height: 460px;
-  min-height: 320px;
+  width: clamp(240px, 50vw, 360px);
+  height: clamp(240px, 50vw, 360px);
   border: 1.5px dashed #C4C9D0;
   border-radius: 8px;
   display: flex;
@@ -183,7 +182,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 40px;
+  padding: 24px;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
   background-color: #FFFFFF;
@@ -230,8 +229,8 @@
 }
 
 .uploaded-preview-img {
-  max-width: 100%;
-  max-height: 100%;
+  width: clamp(180px, 40vw, 280px);
+  height: clamp(180px, 40vw, 280px);
   object-fit: contain;
 }
 
@@ -276,11 +275,12 @@
   font-weight: 700;
   padding: 0 24px;
   border-radius: 8px;
-  width: auto;
+  width: clamp(240px, 50vw, 360px);
   height: 48px;
   box-shadow: 0px 4px 12px rgba(127, 130, 255, 0.25);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 16px;
 }
@@ -358,28 +358,27 @@
 /* Illustration Section (Right) */
 .illus-section {
   flex: 1;
-  display: flex;
   overflow: hidden;
   position: relative;
-  background: white; /* Ensure white edge if image doesn't cover fully */
-  align-items: center;
-  justify-content: center;
+  background: white;
+  container-type: size;
 }
 
 .illus-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 720 / 852;
-  display: flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Use container queries to perfectly emulate object-fit: cover */
+  width: max(100cqw, 100cqh * (720 / 852));
+  height: max(100cqh, 100cqw * (852 / 720));
+  display: block;
 }
 
 .illus-wrapper > .illus-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  display: block;
 }
 
 /* Live Preview Overlay on Monitor PNG */
@@ -531,7 +530,7 @@
 /* ====== Onboarding Tour ====== */
 .half-overlay {
   position: fixed;
-  top: 0;
+  top: 49px; /* Below the header */
   bottom: 0;
   width: 50%;
   background: rgba(0, 0, 0, 0.64);
@@ -579,34 +578,32 @@
 
 /* Step 1: Tooltip on the right half, pointing left */
 .onboarding-tooltip[data-step="1"] {
-  left: calc(50% + 24px); 
+  left: calc(50% + 8px); 
 }
 .onboarding-tooltip[data-step="1"]::before {
   content: "";
   position: absolute;
-  top: 32px;
-  left: -6px;
-  width: 12px;
-  height: 12px;
-  background: white;
-  transform: rotate(45deg);
-  border-radius: 2px;
+  left: -8px;
+  top: 24px;
+  border-style: solid;
+  border-width: 8px 8px 8px 0;
+  border-color: transparent #fff transparent transparent;
 }
 
 /* Step 2: Tooltip on the left half, pointing right */
 .onboarding-tooltip[data-step="2"] {
-  right: calc(50% + 24px);
+  left: auto;
+  right: calc(50% + 8px);
 }
 .onboarding-tooltip[data-step="2"]::before {
   content: "";
   position: absolute;
-  top: 32px;
-  right: -6px;
-  width: 12px;
-  height: 12px;
-  background: white;
-  transform: rotate(45deg);
-  border-radius: 2px;
+  left: auto;
+  right: -8px;
+  top: 24px;
+  border-style: solid;
+  border-width: 8px 0 8px 8px;
+  border-color: transparent transparent transparent #fff;
 }
 
 .onboarding-tooltip-title {
