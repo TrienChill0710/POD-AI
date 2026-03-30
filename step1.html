@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Artwork - New Campaign</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="step1.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="step1-body">
+
+  <!-- Header -->
+  <header class="step-header">
+    <div class="step-header-left">
+      <a href="index.html" class="back-btn">
+        <i data-lucide="log-out" style="width:18px;height:18px;transform:rotate(180deg)"></i>
+      </a>
+      <span class="step-header-title">New campaign</span>
+    </div>
+
+    <div class="step-header-center">
+      <div class="stepper">
+        <div class="stepper-item active">
+          <span class="stepper-number">1.</span>
+          <span class="stepper-label">Upload artwork</span>
+        </div>
+        <div class="stepper-separator"></div>
+        <div class="stepper-item disabled">
+          <span class="stepper-number">2.</span>
+          <span class="stepper-label">Create options</span>
+        </div>
+        <div class="stepper-separator"></div>
+        <div class="stepper-item disabled">
+          <span class="stepper-number">3.</span>
+          <span class="stepper-label">Review layout</span>
+        </div>
+        <div class="stepper-separator"></div>
+        <div class="stepper-item disabled">
+          <span class="stepper-number">4.</span>
+          <span class="stepper-label">Select product</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-header-right">
+      <button class="btn btn-primary btn-continue" disabled>Continue</button>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <main class="step-body">
+    <!-- Left: Upload Section -->
+    <section class="upload-section">
+      <div class="upload-container">
+        <div class="upload-title-block">
+          <h1 class="upload-heading">Start creating your campaign by uploading your artwork</h1>
+          <p class="upload-subtitle">AI will analyze the parts of your artwork to help you create a personalized campaign</p>
+        </div>
+
+        <div class="upload-dropzone" id="dropzone">
+          <!-- Empty State -->
+          <div class="dropzone-empty" id="dropzoneEmpty">
+            <img src="assets/upload_icon.png" alt="Upload" class="dropzone-icon">
+            <div class="dropzone-actions">
+              <button class="btn btn-primary btn-upload" id="uploadBtn">
+                <i data-lucide="upload" style="width:16px;height:16px;"></i>
+                Upload artwork
+              </button>
+              <p class="dropzone-hint">or drop your artwork here</p>
+            </div>
+          </div>
+          
+          <!-- Uploaded State -->
+          <div class="uploaded-preview-container" id="uploadedContainer">
+            <img src="" alt="Uploaded image" class="uploaded-preview-img" id="uploadedPreview">
+            <button class="trash-btn" id="trashBtn" title="Remove image">
+              <i data-lucide="trash-2" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+          
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg" style="display:none">
+        </div>
+
+        <div class="personalize-btn-wrapper" id="personalizeBtnWrapper">
+          <button class="btn btn-primary btn-ai-personalize" id="personalizeBtn">
+            <i data-lucide="sparkle" style="width:20px;height:20px;"></i>
+            Start personalizing
+          </button>
+        </div>
+
+        <div class="upload-rules" id="uploadRules">
+          <div class="rule-item">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="#0085FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Accepted formats: PNG, JPG, JPEG</span>
+          </div>
+          <div class="rule-item">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="#0085FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Maximum file: 20MB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Illustration -->
+    <section class="illus-section" id="illusSection">
+      <div class="illus-wrapper">
+        <img src="assets/upload_illus.png" alt="Illustration" class="illus-image">
+        
+        <!-- Overlay Preview Artwork -->
+        <div class="preview-overlay-container" id="previewOverlay">
+          <img src="" alt="Artwork Preview" class="preview-artwork" id="previewArtwork">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Onboarding Tour -->
+  <div class="half-overlay left" id="overlayLeft"></div>
+  <div class="half-overlay right" id="overlayRight"></div>
+  
+  <div class="onboarding-tooltip" id="onboardingTooltip">
+    <div class="onboarding-tooltip-title" id="tourTitle">Upload your artwork</div>
+    <div class="onboarding-tooltip-text" id="tourText">This is the starting point of your campaign. AI will break it down into customizable parts for buyers.</div>
+    <div class="onboarding-tooltip-footer">
+      <div class="onboarding-tooltip-step" id="tourProgress">1 of 2</div>
+      <button class="onboarding-tooltip-btn" id="tourBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Dropzone interactions
+    const dropzone = document.getElementById('dropzone');
+    const dropzoneEmpty = document.getElementById('dropzoneEmpty');
+    const uploadedContainer = document.getElementById('uploadedContainer');
+    const uploadedPreview = document.getElementById('uploadedPreview');
+    const trashBtn = document.getElementById('trashBtn');
+    
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    
+    const personalizeBtnWrapper = document.getElementById('personalizeBtnWrapper');
+    const personalizeBtn = document.getElementById('personalizeBtn');
+    const btnContinue = document.querySelector('.btn-continue');
+    
+    const previewOverlay = document.getElementById('previewOverlay');
+    const previewArtwork = document.getElementById('previewArtwork');
+
+    // Handle File Selection
+    const handleFiles = (files) => {
+      const file = files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const imgSource = e.target.result;
+          
+          // Update Dropzone Preview
+          uploadedPreview.src = imgSource;
+          dropzone.classList.add('has-image');
+          document.getElementById('uploadRules').style.display = 'none';
+          
+          // Update Live Preview Illustration
+          previewArtwork.src = imgSource;
+          previewOverlay.classList.add('active');
+          
+          // Show Personalize Button
+          personalizeBtnWrapper.classList.add('active');
+          
+          // Enable Header Continue Button
+          btnContinue.disabled = false;
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    uploadBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent dropzone click trigger
+      fileInput.click();
+    });
+    
+    // Allow clicking anywhere in dropzone to upload IF it doesn't have an image
+    dropzone.addEventListener('click', () => {
+      if (!dropzone.classList.contains('has-image')) {
+        fileInput.click();
+      }
+    });
+
+    trashBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // Avoid triggering file select
+      resetUpload();
+    });
+
+    const resetUpload = () => {
+      fileInput.value = "";
+      uploadedPreview.src = "";
+      previewArtwork.src = "";
+      dropzone.classList.remove('has-image');
+      document.getElementById('uploadRules').style.display = 'flex';
+      previewOverlay.classList.remove('active');
+      personalizeBtnWrapper.classList.remove('active');
+      btnContinue.disabled = true;
+    };
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (!dropzone.classList.contains('has-image')) {
+        dropzone.classList.add('dragover');
+      }
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        handleFiles(files);
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    personalizeBtn.addEventListener('click', () => {
+      // For now, simulate transition to next step
+      alert('AI analysis starting...');
+      // Logic for next screen will go here
+    });
+
+    // Tour Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      // Show tour after 2s if not shown before
+      if (!sessionStorage.getItem('onboardingTourCompleted')) {
+        setTimeout(startTour, 2000);
+      }
+    });
+
+    const overlayLeft = document.getElementById('overlayLeft');
+    const overlayRight = document.getElementById('overlayRight');
+    const tooltip = document.getElementById('onboardingTooltip');
+    const tourTitle = document.getElementById('tourTitle');
+    const tourText = document.getElementById('tourText');
+    const tourProgress = document.getElementById('tourProgress');
+    const tourBtn = document.getElementById('tourBtn');
+    
+    let currentStep = 1;
+
+    function startTour() {
+      currentStep = 1;
+      updateTourStep();
+    }
+
+    function updateTourStep() {
+      if (currentStep === 1) {
+        // Highlight Left, Darken Right
+        overlayRight.classList.add('active');
+        overlayLeft.classList.remove('active');
+        
+        // Tooltip setup
+        tooltip.setAttribute('data-step', '1');
+        tourTitle.textContent = 'Upload your artwork';
+        tourText.textContent = 'This is the starting point of your campaign. AI will break it down into customizable parts for buyers.';
+        tourProgress.textContent = '1 of 2';
+        tourBtn.textContent = 'Next';
+        
+        tooltip.classList.add('active');
+      } else if (currentStep === 2) {
+        // Highlight Right, Darken Left
+        overlayLeft.classList.add('active');
+        overlayRight.classList.remove('active');
+        
+        // Tooltip setup
+        tooltip.setAttribute('data-step', '2');
+        tourTitle.textContent = 'Live preview';
+        tourText.textContent = 'See how buyers will experience your campaign. It updates in real time as you make changes.';
+        tourProgress.textContent = '2 of 2';
+        tourBtn.textContent = 'Done';
+      }
+    }
+
+    function endTour() {
+      overlayLeft.classList.remove('active');
+      overlayRight.classList.remove('active');
+      tooltip.classList.remove('active');
+      sessionStorage.setItem('onboardingTourCompleted', 'true');
+    }
+
+    tourBtn.addEventListener('click', () => {
+      if (currentStep === 1) {
+        currentStep = 2;
+        updateTourStep();
+      } else {
+        endTour();
+      }
+    });
+
+    // Close on overlay click
+    overlayLeft.addEventListener('click', endTour);
+    overlayRight.addEventListener('click', endTour);
+  </script>
+</body>
+</html>

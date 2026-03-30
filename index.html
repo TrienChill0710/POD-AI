@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintBase Campaigns</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+        PrintBase
+      </div>
+      <div class="icon-button"><i data-lucide="bell" style="width:18px;height:18px;"></i></div>
+    </div>
+
+    <div class="shop-ready">
+      <div class="shop-ready-title">Get your shop ready</div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-text">3/10</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="home" style="width:18px;height:18px;"></i> Home</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="package" style="width:18px;height:18px;"></i> Orders</div>
+        <span class="nav-badge">20</span>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="tag" style="width:18px;height:18px;"></i> Product</div>
+      </a>
+      
+      <a href="#" class="nav-item active">
+        <div class="nav-left"><i data-lucide="flag" style="width:18px;height:18px;"></i> Campaign</div>
+      </a>
+      <div class="sub-nav">
+        <a href="#" class="sub-nav-item active">All campaigns</a>
+      </div>
+
+      <a href="#" class="nav-item">
+        <div class="nav-left"><span style="width:18px;height:18px;display:inline-block;"></span> Collections</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><span style="width:18px;height:18px;display:inline-block;"></span> Product feeds</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><span style="width:18px;height:18px;display:inline-block;"></span> Watermark</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><span style="width:18px;height:18px;display:inline-block;"></span> Bulk Updates</div>
+      </a>
+
+      <a href="#" class="nav-item" style="margin-top:8px;">
+        <div class="nav-left"><i data-lucide="image" style="width:18px;height:18px;"></i> Library</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i> Analytics</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="ticket" style="width:18px;height:18px;"></i> Discounts</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="target" style="width:18px;height:18px;"></i> Marketing & Sales</div>
+      </a>
+      <a href="#" class="nav-item">
+        <div class="nav-left"><i data-lucide="users" style="width:18px;height:18px;"></i> Contacts</div>
+      </a>
+      
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar">
+        <div class="user-info">
+          <div class="user-name">Nam Nguyen</div>
+          <div class="user-shop">StreetWare</div>
+        </div>
+      </div>
+      <i data-lucide="chevrons-up-down" style="width:16px;height:16px;color:var(--color-text-tertiary)"></i>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="main-header">
+      <h1>Campaigns</h1>
+      <div class="header-actions">
+        <button class="btn btn-outline">
+          <i data-lucide="box" style="width:16px;height:16px;margin-right:6px"></i> Add from Services
+        </button>
+        <div class="dropdown" id="newCampaignDropdown">
+          <button class="btn btn-primary" id="newCampaignBtn">
+            New Campaign <i data-lucide="chevron-down" style="width:16px;height:16px;margin-left:4px"></i>
+          </button>
+          <div class="dropdown-menu" id="newCampaignMenu">
+            <a href="#" class="dropdown-item">
+              <i data-lucide="square-pen" style="width:16px;height:16px;flex-shrink:0"></i>
+              <span>Manual Campaign</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="step1.html" class="dropdown-item">
+              <i data-lucide="wand-sparkles" style="width:16px;height:16px;flex-shrink:0"></i>
+              <div class="dropdown-item-content">
+                <div class="dropdown-item-label">
+                  <span>AI-Personalized Campaign</span>
+                  <span class="new-badge">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" fill="url(#ai-grad)"/><defs><linearGradient id="ai-grad" x1="1" y1="1" x2="15" y2="15"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+                    NEW
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="card">
+        
+        <div class="tabs">
+          <div class="tab active">All</div>
+          <div class="tab">Available campaigns</div>
+          <div class="tab">Unavailable campaigns</div>
+          <div class="tab">Draft campaigns</div>
+          <div class="tab">Failed campaigns</div>
+          <div class="tab">Imported campaigns</div>
+        </div>
+
+        <div class="filters-bar">
+          <div class="search-input-wrapper">
+            <i data-lucide="search"></i>
+            <input type="text" class="search-input" placeholder="Search campaigns by name">
+          </div>
+          <button class="btn btn-outline">More filters</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 48px;"><div class="custom-checkbox"></div></th>
+              <th>Campaign</th>
+              <th>Status <i data-lucide="info" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-left:4px;color:var(--color-text-tertiary)"></i></th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <!-- Row 1 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Campaign">
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                    <div class="ai-icon-small">
+                      <i data-lucide="sparkles" class="ai-sparkle" style="width:10px;height:10px;"></i> AI
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge launching">
+                  <i data-lucide="refresh-cw" style="width:12px;height:12px;"></i> Launching
+                </span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <div class="icon-button"><i data-lucide="external-link" style="width:16px;height:16px;"></i></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Campaign">
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge available">Available</span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="action-btn">Duplicate <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Campaign">
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge available">Available</span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="action-btn">Duplicate <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Campaign">
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge available">Available with Basic image</span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="action-btn">Duplicate <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <i data-lucide="tree-pine" class="thumbnail-placeholder"></i>
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge draft">Draft</span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button class="action-btn">Duplicate <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 6 -->
+            <tr>
+              <td><div class="custom-checkbox"></div></td>
+              <td>
+                <div class="campaign-cell">
+                  <div class="thumbnail">
+                    <i data-lucide="tree-pine" class="thumbnail-placeholder"></i>
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-name">Campaign name</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge failed">Failed</span>
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <div class="icon-button" style="margin-right: 8px;"><i data-lucide="refresh-cw" style="width:16px;height:16px;"></i></div>
+                  <button class="action-btn">Duplicate <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- AI Popup Overlay -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-card">
+      <div class="popup-header">
+        <h2 class="popup-title">New feature: AI-Personalized Campaign <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1L12 7L18 8.5L12 10.5L10 17L8 10.5L2 8.5L8 7L10 1Z" fill="url(#popup-ai-grad)"/><path d="M16 2L16.8 4.2L19 5L16.8 5.8L16 8L15.2 5.8L13 5L15.2 4.2L16 2Z" fill="url(#popup-ai-grad2)" opacity="0.7"/><defs><linearGradient id="popup-ai-grad" x1="2" y1="1" x2="18" y2="17"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="popup-ai-grad2" x1="13" y1="2" x2="19" y2="8"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg></h2>
+        <button class="popup-close" id="popupClose">
+          <i data-lucide="x" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+      <div class="popup-body">
+        <p class="popup-description">Drastically cut down the time to create personalized campaigns with AI. What are you waiting for? Try it now!</p>
+        <div class="popup-illustration">
+          <img src="assets/popup_illustration.png" alt="AI Campaign Illustration">
+        </div>
+      </div>
+      <div class="popup-footer">
+        <button class="btn btn-subtle" id="popupNoThanks">No, thanks</button>
+        <button class="btn btn-primary" id="popupTryNow">Try it now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Dropdown toggle
+    const btn = document.getElementById('newCampaignBtn');
+    const menu = document.getElementById('newCampaignMenu');
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => {
+      menu.classList.remove('open');
+    });
+
+    menu.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    // Popup logic
+    const overlay = document.getElementById('popupOverlay');
+    const closeBtn = document.getElementById('popupClose');
+    const noThanksBtn = document.getElementById('popupNoThanks');
+    const tryNowBtn = document.getElementById('popupTryNow');
+
+    function closePopup() {
+      overlay.classList.add('closing');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        overlay.classList.remove('closing');
+      }, 200);
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    noThanksBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closePopup();
+    });
+
+    tryNowBtn.addEventListener('click', () => {
+      // Navigate to Step 1: Upload artwork
+      window.location.href = 'step1.html';
+    });
+  </script>
+</body>
+</html>
